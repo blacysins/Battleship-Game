@@ -33,3 +33,9 @@ body {
   width: 100px;
   border: 1px solid black;
 }
+
+.ship-image,
+.water-image {
+  height: auto;
+  width: 100%;
+}
