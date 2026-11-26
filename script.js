@@ -1,4 +1,6 @@
 const gridBattleship = document.querySelector("#grid-battleship");
+const resetButton = document.querySelector("#reset");
+let hasClick = false;
 
 let gridArray = [];
 for (let i = 0; i < 16; i++) {
@@ -42,4 +44,14 @@ waterNumber.forEach((number) => {
 gridBattleship.addEventListener("click", (e) => {
   let gridItemsId = e.target;
   gridItemsId.children[0].classList.remove("show");
+  hasClick = true;
+});
+
+resetButton.addEventListener("click", () => {
+  if (hasClick) {
+    const gridItems = document.querySelectorAll(".grid-items");
+    gridItems.forEach((item) => {
+      item.children[0].classList.add("show");
+    });
+  }
 });
