@@ -6,11 +6,29 @@
     <title>Battleship Game</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=DM+Serif+Display:ital@0;1&family=Playwrite+BE+VLG:wght@100..400&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <main id="main-battleship">
       <section id="section-battleship">
-        <h1 id="heading-battleship">Battleship</h1>
+        <h1 class="bbh-bogle-regular" id="heading-battleship">
+          Battleship Game
+        </h1>
+        <div id="instruction-battleship">
+          <ol>
+            <li>Click on the cells to reveal the image hidden behind them.</li>
+            <li>There are 5 ships hidden in the game.</li>
+            <li>
+              You win if you can find all ships in less than 8 clicks, else you
+              lose.
+            </li>
+          </ol>
+        </div>
         <div id="grid-battleship">
           <div class="grid-items" id="grid-1"></div>
           <div class="grid-items" id="grid-2"></div>
@@ -29,7 +47,9 @@
           <div class="grid-items" id="grid-15"></div>
           <div class="grid-items" id="grid-16"></div>
         </div>
-        <button id="reset">Reset</button>
+        <div id="reset-div">
+          <button id="reset">Reset</button>
+        </div>
       </section>
     </main>
   </body>

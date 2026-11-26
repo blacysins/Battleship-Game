@@ -16,7 +16,7 @@ while (shipsNumberSet.size < 5) {
 shipsNumberSet.forEach((number) => {
   gridName = "#grid-" + number;
   const img = document.createElement("img");
-  img.classList.add("ship-image");
+  img.classList.add("ship-image", "show");
   const box = document.querySelector(gridName);
   box.appendChild(img);
   img.src = "images/battleship.png";
@@ -33,12 +33,13 @@ let waterNumber = gridArray.filter(findWater);
 waterNumber.forEach((number) => {
   gridName = "#grid-" + number;
   const img = document.createElement("img");
-  img.classList.add("water-image");
+  img.classList.add("water-image", "show");
   const box = document.querySelector(gridName);
   box.appendChild(img);
   img.src = "images/water.jpeg";
 });
 
 gridBattleship.addEventListener("click", (e) => {
-  console.log(e.target.id);
+  let gridItemsId = e.target;
+  gridItemsId.children[0].classList.remove("show");
 });

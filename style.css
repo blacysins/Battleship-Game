@@ -8,10 +8,21 @@ body {
   height: 100vh;
   display: flex;
   justify-content: center;
+  background-color: #fef3e2;
 }
 
-#main-battleship {
-  border: 4px solid red;
+#heading-battleship {
+  color: #2a1a0e;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  font-size: 60px;
+}
+
+#instruction-battleship {
+  width: 400px;
+  text-align: left;
+  overflow-wrap: break-word;
+  margin-bottom: 20px;
 }
 
 #section-battleship {
@@ -22,20 +33,54 @@ body {
 }
 
 #grid-battleship {
-  background-color: greenyellow;
+  background-color: #d4621a;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   grid-template-rows: 1fr 1fr 1fr 1fr;
+  margin-bottom: 20px;
 }
 
 .grid-items {
   height: 100px;
   width: 100px;
-  border: 1px solid black;
+  border: 1px solid #fef3e2;
 }
 
 .ship-image,
 .water-image {
   height: auto;
   width: 100%;
+}
+
+.ship-image.show,
+.water-image.show {
+  height: auto;
+  width: 100%;
+  display: none;
+}
+
+.bbh-bogle-regular {
+  font-family: "BBH Bogle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+#reset-div {
+  margin-top: 20px;
+}
+
+#reset {
+  padding: 10px;
+  color: #fef3e2;
+  background-color: #2a1a0e;
+  border: none;
+  font-size: larger;
+  border-radius: 8px;
+  box-shadow: #2a1a0e 0px 3px 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+#reset:hover {
+  box-shadow: #d4621a 0px 3px 8px;
 }
