@@ -1,81 +1,76 @@
 const gridBattleship = document.querySelector("#grid-battleship");
 const resetButton = document.querySelector("#reset");
-let hasClick = false;
 
 const chance = 8;
-let moves = 0;
 const winPoint = 5;
-let count = 0;
+let moves;
+let count;
 
 let gridArray = [];
 for (let i = 0; i < 16; i++) {
   gridArray[i] = i + 1;
 }
 
-let shipsNumberSet = new Set();
-while (shipsNumberSet.size < 5) {
-  let generateNumber = Math.floor(Math.random() * 16);
-  if (generateNumber !== 0) {
-    shipsNumberSet.add(generateNumber);
+let shipsNumberSet;
+
+function setUpGame() {
+  moves = 0;
+  count = 0;
+
+  shipsNumberSet = new Set();
+
+  while (shipsNumberSet.size < 5) {
+    let generateNumber = Math.floor(Math.random() * 16);
+    shipsNumberSet.add(generateNumber + 1);
   }
+
+  gridArray.forEach((number) => {
+    const box = document.querySelector("#grid-" + number);
+
+    box.innerHTML = "";
+
+    const img = document.createElement("img");
+
+    if (shipsNumberSet.has(number)) {
+      img.classList.add("ship-image", "show");
+      img.src = "images/battleship.png";
+    } else {
+      img.classList.add("water-image", "show");
+      img.src = "images/water.jpeg";
+    }
+
+    box.appendChild(img);
+  });
 }
 
-shipsNumberSet.forEach((number) => {
-  gridName = "#grid-" + number;
-  const img = document.createElement("img");
-  img.classList.add("ship-image", "show");
-  const box = document.querySelector(gridName);
-  box.appendChild(img);
-  img.src = "images/battleship.png";
-});
-
-function findWater(number) {
-  if (!shipsNumberSet.has(number)) {
-    return number;
-  }
-}
-
-let waterNumber = gridArray.filter(findWater);
-
-waterNumber.forEach((number) => {
-  gridName = "#grid-" + number;
-  const img = document.createElement("img");
-  img.classList.add("water-image", "show");
-  const box = document.querySelector(gridName);
-  box.appendChild(img);
-  img.src = "images/water.jpeg";
-});
+setUpGame();
 
 gridBattleship.addEventListener("click", (e) => {
-  let gridItemsId = e.target;
-  gridItemsId.children[0].classList.remove("show");
-  hasClick = true;
+  let cell = e.target.closest(".grid-items");
+  if (!cell) return;
 
-  let value = gridItemsId.children[0].classList[0];
+  let img = cell.children[0];
+  if (!img.classList.contains("show")) return;
+
+  img.classList.remove("show");
   moves = moves + 1;
 
-  if (value == "ship-image") {
-    count = count + 1;
-  }
-  console.log("Moves : " + moves);
-  console.log("Count : " + count);
+  if (img.classList.contains("ship-image")) count = count + 1;
 
   if (count === winPoint && moves <= chance) {
-    console.log("You Won");
+    setTimeout(() => {
+      alert("You Won!");
+      setUpGame();
+    }, 100);
+    return;
   }
 
-  if (moves > chance) {
-    console.log("You loose");
+  if (moves >= chance) {
+    setTimeout(() => {
+      alert("You Lost!");
+      setUpGame();
+    }, 100);
   }
 });
 
-resetButton.addEventListener("click", () => {
-  if (hasClick) {
-    moves = 0;
-    count = 0;
-    const gridItems = document.querySelectorAll(".grid-items");
-    gridItems.forEach((item) => {
-      item.children[0].classList.add("show");
-    });
-  }
-});
+resetButton.addEventListener("click", setUpGame);

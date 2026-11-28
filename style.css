@@ -81,6 +81,6 @@ body {
   outline: none;
 }
 
-#reset:hover {
+#reset:active {
   box-shadow: #d4621a 0px 3px 8px;
 }
