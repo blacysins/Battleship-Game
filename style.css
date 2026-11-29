@@ -5,7 +5,7 @@
 }
 
 body {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   background-color: #fef3e2;
@@ -15,17 +15,19 @@ body {
   color: #2a1a0e;
   margin-top: 40px;
   margin-bottom: 20px;
-  font-size: 60px;
+  font-size: clamp(32px, 9vw, 60px);
 }
 
 #instruction-battleship {
-  width: 400px;
   text-align: left;
   overflow-wrap: break-word;
   margin-bottom: 20px;
 }
 
 #section-battleship {
+  width: 100%;
+  max-width: 440px;
+  padding: 0 16px 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -35,21 +37,22 @@ body {
 #grid-battleship {
   background-color: #d4621a;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
+
   margin-bottom: 20px;
 }
 
 .grid-items {
-  height: 100px;
-  width: 100px;
+  aspect-ratio: 1 / 1;
   border: 1px solid #fef3e2;
 }
 
 .ship-image,
 .water-image {
-  height: auto;
+  display: block;
+  aspect-ratio: 1/1;
   width: 100%;
+  object-fit: cover;
 }
 
 .ship-image.show,
@@ -83,4 +86,15 @@ body {
 
 #reset:active {
   box-shadow: #d4621a 0px 3px 8px;
+}
+
+@media (max-width: 480px) {
+  #reset {
+    font-size: 1rem;
+    padding: 8px 16px;
+  }
+
+  #instruction-battleship {
+    font-size: 0.9rem;
+  }
 }
